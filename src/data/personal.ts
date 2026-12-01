@@ -4,9 +4,10 @@ export const personalInfo = {
   name: 'Sebastian Misiewicz',
   title: 'Software Developer',
   bio: [
-    'With over sixteen years of experience in software development, I specialize in delivering high-quality mobile and web solutions. My expertise primarily focuses on native mobile app development for iOS, macOS, and Android, as well as creating dynamic and responsive web applications.',
-    'I have a strong background in building and deploying React Native apps that work seamlessly across multiple platforms, while also leveraging native technologies to deliver optimized, platform-specific features. Throughout my career, I have contributed to a wide range of projects, from consumer-facing mobile apps to complex enterprise web applications, always prioritizing clean, maintainable code and performance.',
-    'I am passionate about using the latest technologies to create exceptional apps that provide outstanding user experiences. Whether developing for mobile or web platforms, I am dedicated to building scalable, user-centric solutions that meet both business and user needs.',
+    "I've been building software for over sixteen years, most of it mobile: native apps for iOS, macOS and Android, and React Native apps that share one codebase without giving up platform-specific features.",
+    "Today I'm a Staff Engineer at ProphetX, working on a React Native betting app where real-time data has to stay in sync. Before that I spent five years at SecureCo architecting native VPN clients in Swift and Java, bridging them to a C++ networking stack and automating their build pipelines. Earlier work includes live group video apps and React web portals.",
+    'AI is now part of how I build every day. I use AI coding agents to explore unfamiliar codebases, prototype ideas, write tests and review my own changes, which means features that used to take weeks ship in days. The speed only counts because of the experience behind it: I set the architecture, decide what gets built, and review every line before it ships. The result is the output of a larger team with the judgment of a senior engineer.',
+    'I care about code that is still easy to change a year later, and about apps that feel fast in the hand.',
   ],
   highlightedTerms: ['iOS', 'macOS', 'Android', 'React Native'],
 } as const;
