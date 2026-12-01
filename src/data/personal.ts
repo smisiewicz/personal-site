@@ -9,7 +9,7 @@ export const personalInfo = {
     'AI is now part of how I build every day. I use AI coding agents to explore unfamiliar codebases, prototype ideas, write tests and review my own changes, which means features that used to take weeks ship in days. The speed only counts because of the experience behind it: I set the architecture, decide what gets built, and review every line before it ships. The result is the output of a larger team with the judgment of a senior engineer.',
     'I care about code that is still easy to change a year later, and about apps that feel fast in the hand.',
   ],
-  highlightedTerms: ['iOS', 'macOS', 'Android', 'React Native'],
+  highlightedTerms: ['iOS', 'macOS', 'Android', 'React Native', 'AI'],
 } as const;
 
 export const socialLinks: SocialLink[] = [
