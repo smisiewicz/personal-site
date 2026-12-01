@@ -3,7 +3,7 @@ import type { ExperienceEntry } from '@/types';
 export const experiences: ExperienceEntry[] = [
   {
     date: 'Apr 2025 - Present',
-    title: 'Frontend Staff Engineer',
+    title: 'Front-end Staff Engineer',
     company: 'ProphetX',
     highlights: [
       'Developed robust React Native mobile application features, delivering high-performance parlay betting experience with real-time data synchronization and intelligent API management for seamless user interactions.',
@@ -18,7 +18,7 @@ export const experiences: ExperienceEntry[] = [
       'Architected and developed native client VPN solutions for iOS, MacOS (Swift/SwiftUI) and Android (Java).',
       'Created automated build pipelines for each client, leveraging multiple build tools such as fastlane, firebase, custom shell and python scripts.',
       'Wrote native wrappers for each platform to bridge clients with middleware C++ stack.',
-      'Developed a frontend for a highly flexible customer control center portal, written in ReactJS.',
+      'Developed a front-end for a highly flexible customer control center portal, written in ReactJS.',
       'Developed a mesh platform visualizer/simulator to showcase our product capabilities, written in ReactJS, leveraging a few well known libraries such as MobX. The mesh/network portion of the app relies heavily on D3JS.',
     ],
   },
