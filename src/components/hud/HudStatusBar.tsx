@@ -1,15 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-
-import { hiveTelemetry } from '@/lib/hive/engine';
 import { hasPanel } from '@/lib/hive/nav';
 import { useHiveState } from '@/stores/useHiveStore';
-
-function signed(value: number): string {
-  const rounded = Math.round(value);
-  return `${rounded < 0 ? '-' : '+'}${String(Math.abs(rounded)).padStart(4, '0')}`;
-}
 
 export function Copyright({ className = '' }: { className?: string }): React.JSX.Element {
   return (
@@ -19,21 +11,9 @@ export function Copyright({ className = '' }: { className?: string }): React.JSX
   );
 }
 
-/** Desktop footer strip: input hint, live camera read-out, copyright. */
+/** Desktop footer strip: input hint and copyright. */
 export default function HudStatusBar(): React.JSX.Element {
   const focus = useHiveState((state) => state.focus);
-  const readoutRef = useRef<HTMLSpanElement>(null);
-
-  // Written straight to the DOM a few times a second; routing camera telemetry through React state
-  // would re-render the HUD on every frame.
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      if (!readoutRef.current) return;
-      const { x, y, zoom } = hiveTelemetry;
-      readoutRef.current.textContent = `CAM X${signed(x)} Y${signed(y)} Z${zoom.toFixed(2)}`;
-    }, 120);
-    return (): void => window.clearInterval(timer);
-  }, []);
 
   let hint = 'Scroll or select a cell to engage';
   if (hasPanel(focus)) hint = 'Esc to return · scroll past the end for the next cell';
@@ -47,7 +27,6 @@ export default function HudStatusBar(): React.JSX.Element {
         </span>
         {hint}
       </p>
-      <span ref={readoutRef} aria-hidden="true" className="font-mono text-[11px] tracking-[0.22em] text-hive-muted" />
       <Copyright />
     </footer>
   );

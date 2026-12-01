@@ -48,7 +48,6 @@ const SOUNDS: Record<SoundName, ReadonlyArray<Tone>> = {
   ],
 };
 
-const STORAGE_KEY = 'hive-sound';
 const MASTER_GAIN = 0.55;
 /** Sweeping the mouse across several cells must not turn into a chatter of ticks. */
 const HOVER_MIN_INTERVAL_S = 0.11;
@@ -63,7 +62,6 @@ interface AudioGraph {
 }
 
 let graph: AudioGraph | null = null;
-let enabled = false;
 let lastHoverAt = -1;
 
 /** voices → low-pass → master, plus a quiet filtered echo that gives each cue a glassy tail. */
@@ -104,33 +102,16 @@ function buildGraph(): AudioGraph {
   return { context, input: tone, dry: master, noise };
 }
 
-export function readSoundPreference(): boolean {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'on';
-  } catch {
-    // Storage can be blocked (private mode); sound simply stays off.
-    return false;
-  }
-}
-
-export function setSoundEnabled(on: boolean): void {
-  enabled = on;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off');
-  } catch {
-    // Preference just won't persist.
-  }
-}
-
 export function playSound(name: SoundName): void {
-  if (!enabled || typeof window === 'undefined' || !('AudioContext' in window)) return;
+  if (typeof window === 'undefined' || !('AudioContext' in window)) return;
   graph ??= buildGraph();
   const { context, input, dry, noise } = graph;
 
-  // Browsers keep the context suspended until a user gesture; resume() is a no-op before that.
+  // Browsers keep the context suspended until a user gesture. Anything scheduled before that would
+  // pile up and fire in one burst on the first click, so only a cue triggered by a gesture gets through.
   if (context.state === 'suspended') {
     void context.resume();
-    if (name === 'hover') return;
+    if (!navigator.userActivation?.isActive) return;
   }
   if (name === 'hover') {
     if (context.currentTime - lastHoverAt < HOVER_MIN_INTERVAL_S) return;

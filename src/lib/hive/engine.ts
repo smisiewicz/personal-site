@@ -60,9 +60,6 @@ export interface HiveEngine {
   project: Projector;
 }
 
-/** Camera read-out shown in the HUD; written by the engine, polled by the status bar. */
-export const hiveTelemetry = { x: 0, y: 0, zoom: 1 };
-
 const RUNNER_TRAIL = 3;
 const PING_LIFETIME = 0.7;
 
@@ -241,8 +238,4 @@ export function stepEngine(engine: HiveEngine, dt: number, focus: Focus): void {
     ping.age += dt / PING_LIFETIME;
   });
   engine.pings = engine.pings.filter((ping) => ping.age < 1);
-
-  hiveTelemetry.x = engine.pose.x;
-  hiveTelemetry.y = engine.pose.y;
-  hiveTelemetry.zoom = engine.pose.zoom;
 }

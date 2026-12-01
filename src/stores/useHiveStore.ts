@@ -9,14 +9,13 @@ export interface HiveState {
   focus: Focus;
   /** False until the opening ignition is far enough along for the HUD and panels to appear. */
   booted: boolean;
-  soundOn: boolean;
   /** A video or gallery modal is open, so hive navigation input must be ignored. */
   modalOpen: boolean;
 }
 
 type Listener = () => void;
 
-let state: HiveState = { focus: ROOT_FOCUS, booted: false, soundOn: false, modalOpen: false };
+let state: HiveState = { focus: ROOT_FOCUS, booted: false, modalOpen: false };
 const listeners = new Set<Listener>();
 
 /** Synchronous read for code outside React: the canvas render loop and global input handlers. */
