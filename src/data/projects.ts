@@ -5,7 +5,7 @@ export const projects: ProjectEntry[] = [
     company: 'SecureCo, Inc.',
     title: 'iOS Client Demo',
     description:
-      'I initially developed SecureCo CONNECT VPN client as a prototype to rapidly showcase our network capabilities, but it quickly grew into a fully functional application.',
+      "SecureCo CONNECT for iOS: a native VPN client I architected and built in Swift and SwiftUI. It started as a prototype to demonstrate the network and grew into the full production app, bridged to the company's C++ networking stack through a native wrapper I wrote.",
     thumbnail: '/assets/images/thumbnails/ios.jpg',
     videoUrl: 'https://www.youtube.com/embed/r4OrayDG5k0',
   },
@@ -13,7 +13,7 @@ export const projects: ProjectEntry[] = [
     company: 'SecureCo, Inc.',
     title: 'Android Client Demo',
     description:
-      "Similarly to iOS app, I've been tasked to rapidly prototype SecureCo CONNECT client as an initial proof of concept, which later turned into a consumer-facing product.",
+      'The Android counterpart to SecureCo CONNECT, written in Java. I took it from a quick proof of concept to a consumer-facing product, with its own native bridge to the shared C++ stack and an automated build pipeline.',
     thumbnail: '/assets/images/thumbnails/android.jpg',
     videoUrl: 'https://www.youtube.com/embed/BaY8iDENMx4',
   },
@@ -21,7 +21,7 @@ export const projects: ProjectEntry[] = [
     company: 'SecureCo, Inc.',
     title: 'MacOS Client Demo',
     description:
-      'Once our mobile clients were functional, we quickly realized that we need SecureCo CONNECT MacOS client as well. Although many UI elements were ported over, it was very educational developing my very first system extension.',
+      'SecureCo CONNECT for the desktop. I reused much of the SwiftUI interface from the iOS app, then built the part that had no mobile equivalent: a macOS system extension that carries the VPN tunnel.',
     thumbnail: '/assets/images/thumbnails/macos.jpg',
     videoUrl: 'https://www.youtube.com/embed/ROUbkq4S7ZA',
   },
@@ -29,7 +29,7 @@ export const projects: ProjectEntry[] = [
     company: 'SecureCo, Inc.',
     title: 'Mesh Simulator Demo',
     description:
-      'This was quite an interesting project. Many cool frameworks have been utilized to develop SecureCo Mesh Visualizer such as D3.js, MaterialUI and React.',
+      "An interactive visualizer and simulator that shows how SecureCo's mesh network behaves, built to demonstrate the product to customers. Written in React with MobX and MaterialUI, with the network graph itself rendered in D3.js.",
     thumbnail: '/assets/images/thumbnails/simulator.jpg',
     videoUrl: 'https://www.youtube.com/embed/bddTjAx_l44',
   },
@@ -37,7 +37,7 @@ export const projects: ProjectEntry[] = [
     company: 'SecureCo, Inc.',
     title: 'Customer Portal Demo',
     description:
-      'A customer portal was designed with flexibility in mind, giving users full control over their entire organization as far as managing licenses, endpoints, groups, users, policies and suborganizations.',
+      'The control center for SecureCo customers, built in React. Administrators manage their whole organization from one place: licenses, endpoints, users, groups, policies and nested sub-organizations.',
     thumbnail: '/assets/images/thumbnails/admin-portal.jpg',
     videoUrl: 'https://www.youtube.com/embed/E991YEpPX2o',
   },
@@ -45,7 +45,7 @@ export const projects: ProjectEntry[] = [
     company: 'PeerStream, Inc.',
     title: 'Firetalk Mobile App',
     description:
-      'The idea behind Firetalk was to provide an always-on live streaming app for a new generation of broadcasters. It was an iOS and Web solution where we had 3 developers in total working on this project. I was the lead developer on iOS side.',
+      'An always-on live streaming app for a new generation of broadcasters. I led iOS development on a three-person team, building the app in Swift from initial setup to App Store release, including multi-user video broadcasting, live text chat and in-app payments.',
     thumbnail: '/assets/images/thumbnails/firetalk.jpg',
     images: [
       '/assets/images/firetalk/img-firetalk-1.png',
